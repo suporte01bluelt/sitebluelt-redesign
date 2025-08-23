@@ -7,13 +7,17 @@
 body {
   font-family: 'Poppins', sans-serif;
   @apply bg-light font-sans text-dark;
+  background-image: url('/path-to-hexagon-banner.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-opacity: 0.1;
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  --background: 210 40% 98%;
+  --foreground: 210 100% 20%;
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --card-foreground: 210 100% 20%;
   --popover: 0 0% 100%;
   --popover-foreground: 240 10% 3.9%;
   --primary: 240 5.9% 10%;
