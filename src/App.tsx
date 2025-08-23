@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 const PROJECTS = [
   {
@@ -37,29 +37,42 @@ const BENEFITS = [
 ];
 
 export default function App() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   useEffect(() => {
-  const handleNavigation = (e: MouseEvent) => {
-    const target = e.target as HTMLAnchorElement;
-    if (target.tagName === 'A' && target.getAttribute('href')?.startsWith('#')) {
-      e.preventDefault();
-      const href = target.getAttribute('href');
-      if (href) {
-        const sectionId = href.substring(1); // Extrai o ID (ex.: "home" de "#home")
-        const section = document.getElementById(sectionId);
-        if (section) {
-          const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
-          window.scrollTo({
-            top: section.offsetTop - headerHeight,
-            behavior: 'smooth',
-          });
+    const handleNavigation = (e: MouseEvent) => {
+      const target = e.target as HTMLAnchorElement;
+      if (target.tagName === 'A' && target.getAttribute('href')?.startsWith('#')) {
+        e.preventDefault();
+        const href = target.getAttribute('href');
+        if (href) {
+          const sectionId = href.substring(1); // Extrai o ID (ex.: "home" de "#home")
+          const section = document.getElementById(sectionId);
+          if (section) {
+            const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
+            window.scrollTo({
+              top: section.offsetTop - headerHeight,
+              behavior: 'smooth',
+            });
+            setIsMobileMenuOpen(false); // Fecha o menu ao navegar
+          }
         }
       }
-    }
-  };
+    };
 
-  document.addEventListener('click', handleNavigation);
-  return () => document.removeEventListener('click', handleNavigation);
-}, []);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (isMobileMenuOpen && !(event.target as HTMLElement).closest('.mobile-menu')) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('click', handleNavigation);
+    document.addEventListener('click', handleClickOutside);
+    return () => {
+      document.removeEventListener('click', handleNavigation);
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [isMobileMenuOpen]);
 
   return (
     <div className="min-h-screen w-full bg-light font-sans">
@@ -73,6 +86,7 @@ export default function App() {
               <span className="text-xs text-accent font-medium tracking-tighter" style={{ fontSize: '1.2rem', color: '#FFFFFF' }}>Gestão Inteligente</span>
             </div>
           </a>
+          {/* Menu Desktop */}
           <nav className="hidden md:flex space-x-8 text-base">
             <a href="#home" className="hover:text-gray-300 transition-colors">Home</a>
             <a href="#about" className="hover:text-gray-300 transition-colors">Sobre</a>
@@ -80,6 +94,29 @@ export default function App() {
             <a href="#contact" className="hover:text-gray-300 transition-colors">Contato</a>
             <a href="https://bluelt.atlassian.net/servicedesk/customer/portal/1/user/login?destination=portal%2F1" className="hover:text-gray-300 transition-colors" target="_blank" rel="noopener noreferrer">Suporte</a>
           </nav>
+          {/* Menu Mobile */}
+          <div className="md:hidden relative">
+            <button
+              onClick={(e) => {
+                e.stopPropagation(); // Evita que o clique no botão dispare o handleClickOutside imediatamente
+                setIsMobileMenuOpen(!isMobileMenuOpen);
+              }}
+              className="text-light focus:outline-none p-2"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
+              </svg>
+            </button>
+            {isMobileMenuOpen && (
+              <div className="absolute top-full right-0 mt-2 bg-dark text-light rounded shadow-lg p-4 w-48 mobile-menu">
+                <a href="#home" className="block py-2 hover:text-gray-300 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
+                <a href="#about" className="block py-2 hover:text-gray-300 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Sobre</a>
+                <a href="#services" className="block py-2 hover:text-gray-300 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Serviços</a>
+                <a href="#contact" className="block py-2 hover:text-gray-300 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Contato</a>
+                <a href="https://bluelt.atlassian.net/servicedesk/customer/portal/1/user/login?destination=portal%2F1" className="block py-2 hover:text-gray-300 transition-colors" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>Suporte</a>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -95,28 +132,52 @@ export default function App() {
         </div>
       </section>
 
-      {/* Sobre */}
-<section id="about" className="relative bg-light py-20 px-4">
-  <div className="max-w-6xl mx-auto relative">
-    <div className="rounded-2xl overflow-hidden">
-      <img src="/sobre.jpg" alt="Sobre Bluelt" className="object-cover w-full" style={{ height: '20rem', opacity: 0.1 }} />
-      <div className="absolute top-0 left-0 w-full flex justify-center mt-6">
-        <h2 className="text-3xl font-bold text-dark p-4">
-          Sobre
-        </h2>
-      </div>
-      <div className="absolute top-[5rem] left-0 w-full p-6">
-        <div>
-          <p className="mb-5 text-grayText text-sm text-justify">
-            A Bluelt emerge no mercado com uma proposta inovadora, destinada a revolucionar a maneira como as empresas gerenciam seus processos e tomam decisões estratégicas. Nosso software avançado transcende o conceito tradicional de ferramenta, posicionando-se como uma peça central para otimizar a eficiência operacional, oferecer decisões inteligentes fundamentadas em dados precisos e tratados, e proporcionar uma visão macro abrangente do negócio. Desenvolvemos soluções completas e personalizadas que atendem a todas as áreas da empresa, desde a gestão de estoque e suprimentos até o controle financeiro e a análise de business intelligence (BI). Com recursos como o ODP (Gestão de Suprimentos), que sugere reabastecimentos de forma estratégica, e o POM (Gerenciamento de Requisições e Orçamentos), que centraliza requisições de compra, a Bluelt garante redução de custos, aumento da disponibilidade de produtos e uma gestão integrada entre filiais. Nosso compromisso é empoderar os gestores com informações em tempo real, promovendo uma operação mais ágil, sustentável e alinhada aos objetivos estratégicos, transformando desafios em oportunidades de crescimento.
-          </p>
+      {/* 
+      <section id="about" className="relative bg-light py-20 px-4">
+        <div className="max-w-6xl mx-auto relative">
+          <div className="rounded-2xl overflow-hidden">
+            <img src="/sobre.jpg" alt="Sobre Bluelt" className="object-cover w-full" style={{ height: '20rem', opacity: 0.1 }} />
+            <div className="absolute top-0 left-0 w-full flex justify-center mt-6">
+              <h2 className="text-3xl font-bold text-dark p-4">
+                Sobre
+              </h2>
+            </div>
+            <div className="absolute top-[5rem] left-0 w-full p-6">
+              <div>
+                <p className="mb-5 text-grayText text-sm text-justify">
+                  A Bluelt emerge no mercado com uma proposta inovadora, destinada a revolucionar a maneira como as empresas gerenciam seus processos e tomam decisões estratégicas. Nosso software avançado transcende o conceito tradicional de ferramenta, posicionando-se como uma peça central para otimizar a eficiência operacional, oferecer decisões inteligentes fundamentadas em dados precisos e tratados, e proporcionar uma visão macro abrangente do negócio. Desenvolvemos soluções completas e personalizadas que atendem a todas as áreas da empresa, desde a gestão de estoque e suprimentos até o controle financeiro e a análise de business intelligence (BI). Com recursos como o ODP (Gestão de Suprimentos), que sugere reabastecimentos de forma estratégica, e o POM (Gerenciamento de Requisições e Orçamentos), que centraliza requisições de compra, a Bluelt garante redução de custos, aumento da disponibilidade de produtos e uma gestão integrada entre filiais. Nosso compromisso é empoderar os gestores com informações em tempo real, promovendo uma operação mais ágil, sustentável e alinhada aos objetivos estratégicos, transformando desafios em oportunidades de crescimento.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section> */}
 
-     {/* Seção Services */}
+      {/* Sobre */}
+      <section id="about" className="relative bg-light py-20 px-4">
+        <div className="max-w-6xl mx-auto relative">
+          <div className="rounded-2xl overflow-hidden pb-4">
+            <img
+              src="/sobre.jpg"
+              alt="Sobre Bluelt"
+              className="object-cover w-full md:h-[20rem] h-[35rem]"
+              style={{ opacity: 0.1, borderRadius: '1rem' }} // Adicionado border-radius
+            />
+            <div className="absolute top-0 left-0 w-full flex justify-center mt-6">
+              <h2 className="text-3xl font-bold text-dark p-4">Sobre</h2>
+            </div>
+            <div className="absolute top-[5rem] left-0 w-full p-6">
+              <div>
+                <p className="mb-5 text-grayText text-sm text-justify">
+                  A Bluelt emerge no mercado com uma proposta inovadora, destinada a revolucionar a maneira como as empresas gerenciam seus processos e tomam decisões estratégicas. Nosso software avançado transcende o conceito tradicional de ferramenta, posicionando-se como uma peça central para otimizar a eficiência operacional, oferecer decisões inteligentes fundamentadas em dados precisos e tratados, e proporcionar uma visão macro abrangente do negócio. Desenvolvemos soluções completas e personalizadas que atendem a todas as áreas da empresa, desde a gestão de estoque e suprimentos até o controle financeiro e a análise de business intelligence (BI). Com recursos como o ODP (Gestão de Suprimentos), que sugere reabastecimentos de forma estratégica, e o POM (Gerenciamento de Requisições e Orçamentos), que centraliza requisições de compra, a Bluelt garante redução de custos, aumento da disponibilidade de produtos e uma gestão integrada entre filiais. Nosso compromisso é empoderar os gestores com informações em tempo real, promovendo uma operação mais ágil, sustentável e alinhada aos objetivos estratégicos, transformando desafios em oportunidades de crescimento.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção Services */}
       <section id="services" className="bg-light py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-center text-3xl font-bold mb-2 text-dark">Nossos Serviços</h2>
