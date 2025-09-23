@@ -5,7 +5,7 @@ const PROJECTS = [
     title: "Gestão Financeira e de DRE",
     href: "#",
     description: 'Controle total de entradas e saídas financeiras com análises detalhadas para embasar suas decisões estratégicas.',
-    image: "/finance-image.png",
+    image: "/finance-image.jpg",
   },
   {
     title: "BI Personalizado",
@@ -23,7 +23,7 @@ const PROJECTS = [
     title: "POM (Gerenciamento de Requisições e Orçamentos)",
     href: "#",
     description: 'Centralize e organize todas as requisições de compra da sua empresa. Tudo em um único sistema para otimizar o fluxo de compras.',
-    image: "/pom-image.png",
+    image: "/pom-image.jpg",
   },
 ];
 
@@ -154,28 +154,28 @@ export default function App() {
       </section> */}
 
       {/* Sobre */}
-      <section id="about" className="relative bg-light py-20 px-4">
-        <div className="max-w-6xl mx-auto relative">
-          <div className="rounded-2xl overflow-hidden pb-4">
-            <img
-              src="/sobre.jpg"
-              alt="Sobre Bluelt"
-              className="object-cover w-full md:h-[20rem] h-[35rem]"
-              style={{ opacity: 0.1, borderRadius: '1rem' }} // Adicionado border-radius
-            />
-            <div className="absolute top-0 left-0 w-full flex justify-center mt-6">
-              <h2 className="text-3xl font-bold text-dark p-4">Sobre</h2>
-            </div>
-            <div className="absolute top-[5rem] left-0 w-full p-6">
-              <div>
-                <p className="mb-5 text-grayText text-sm text-justify">
-                  A Bluelt emerge no mercado com uma proposta inovadora, destinada a revolucionar a maneira como as empresas gerenciam seus processos e tomam decisões estratégicas. Nosso software avançado transcende o conceito tradicional de ferramenta, posicionando-se como uma peça central para otimizar a eficiência operacional, oferecer decisões inteligentes fundamentadas em dados precisos e tratados, e proporcionar uma visão macro abrangente do negócio. Desenvolvemos soluções completas e personalizadas que atendem a todas as áreas da empresa, desde a gestão de estoque e suprimentos até o controle financeiro e a análise de business intelligence (BI). Com recursos como o ODP (Gestão de Suprimentos), que sugere reabastecimentos de forma estratégica, e o POM (Gerenciamento de Requisições e Orçamentos), que centraliza requisições de compra, a Bluelt garante redução de custos, aumento da disponibilidade de produtos e uma gestão integrada entre filiais. Nosso compromisso é empoderar os gestores com informações em tempo real, promovendo uma operação mais ágil, sustentável e alinhada aos objetivos estratégicos, transformando desafios em oportunidades de crescimento.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section
+  id="about"
+  className="relative bg-light py-20 px-4"
+  style={{
+    backgroundImage: 'url(/sobre.jpg)',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    minHeight: '35rem', // Altura mínima para mobile, ajustável
+  }}
+>
+  <div className="absolute inset-0 bg-white bg-opacity-80"></div> {/* Camada de opacidade sobre toda a seção */}
+  <div className="max-w-6xl mx-auto relative w-full p-6 text-white">
+    <div className="flex justify-center mt-6">
+      <h2 className="text-3xl font-bold text-dark p-4 rounded">Sobre</h2>
+    </div>
+    <div className="mt-4 p-4 rounded text-dark text-sm text-justify">
+      <p className="mb-5">
+        A Bluelt emerge no mercado com uma proposta inovadora, destinada a revolucionar a maneira como as empresas gerenciam seus processos e tomam decisões estratégicas. Nosso software avançado transcende o conceito tradicional de ferramenta, posicionando-se como uma peça central para otimizar a eficiência operacional, oferecer decisões inteligentes fundamentadas em dados precisos e tratados, e proporcionar uma visão macro abrangente do negócio. Desenvolvemos soluções completas e personalizadas que atendem a todas as áreas da empresa, desde a gestão de estoque e suprimentos até o controle financeiro e a análise de business intelligence (BI). Com recursos como o ODP (Gestão de Suprimentos), que sugere reabastecimentos de forma estratégica, e o POM (Gerenciamento de Requisições e Orçamentos), que centraliza requisições de compra, a Bluelt garante redução de custos, aumento da disponibilidade de produtos e uma gestão integrada entre filiais. Nosso compromisso é empoderar os gestores com informações em tempo real, promovendo uma operação mais ágil, sustentável e alinhada aos objetivos estratégicos, transformando desafios em oportunidades de crescimento.
+      </p>
+    </div>
+  </div>
+</section>
 
       {/* Seção Services */}
       <section id="services" className="bg-light py-20 px-4">
@@ -189,11 +189,11 @@ export default function App() {
                 key={item.title}
                 className="bg-white rounded-2xl shadow-sm flex flex-col md:flex-row overflow-hidden border border-slate-100"
               >
-                <div className="md:w-56 w-full h-48 md:h-auto flex-shrink-0 flex items-center justify-center bg-slate-50">
+                <div className="md:w-56 w-full h-auto md:h-auto flex-shrink-0 flex items-center justify-center bg-slate-50">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="object-cover w-full h-full"
+                    className="object-contain w-full h-auto max-h-[200px] md:max-h-none"
                   />
                 </div>
                 <div className="p-6 flex flex-col justify-between">
