@@ -22,3 +22,30 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# RSCT-BEGIN v=1.0.0 source=01-setup.md/4.4b
+# RSCT plan tracking — branch-local files, NEVER track on main/test
+# spec_*.md is an accepted alias of plan_*.md (same rule, same intent).
+# Use `git add --force plan_<slug>.md progress_<slug>.md` (or spec_*) to
+# commit on feature branches. Verify they are absent before any merge to
+# main/test.
+plan_*.md
+progress_*.md
+spec_*.md
+
+# RSCT runtime state — local per-machine forensic + anti-replay store.
+# These files are mutated by every `mcp__rsct__rsct_request_commit/_push/_merge`
+# call. Tracking them means every commit produces a new diff on the very
+# files that record the commit, an infinite loop. Each developer's clone
+# keeps its own audit/anti-replay state.
+.rsct/audit.log
+.rsct/approvals-seen.json
+.rsct/phase-state.json
+.rsct/phase-state.lock
+
+# RSCT framework source clone — if the framework repo is cloned INTO the
+# project (a top-level "rsct-framework" dir) to invoke its prompts, ignore it
+# so it never travels with the project repo. Root-anchored: a clone living
+# elsewhere (e.g. under your home dir) is untouched.
+/rsct-framework/
+# RSCT-END
