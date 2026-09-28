@@ -139,12 +139,14 @@ section{padding:104px 0}
 .btn-ghost{background:transparent;color:var(--petrol);border:1.5px solid var(--line)}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--petrol);background:var(--cyan-soft)}
 .btn-nav{padding:10px 20px;font-size:.88rem}
+.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:#fff}
 .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px}
 .hamburger span{display:block;width:22px;height:2px;background:var(--graphite);margin:5px 0;border-radius:2px;transition:.3s}
 @media(max-width:900px){
   .nav-links{position:fixed;inset:0;background:#fff;flex-direction:column;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
   .nav-links.open{transform:none}
   .nav-links a{font-size:1.2rem}
+  .nav-logo img{height:42px}
   .hamburger{display:block;z-index:101}
   .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .hamburger.open span:nth-child(2){opacity:0}
@@ -344,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:#fff}
 
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="#" class="nav-logo" aria-label="BLUELT — início"><img src="/assets/logo-bluelt.png" alt="BLUELT"></a>
+    <a href="#" class="nav-logo" aria-label="BLUELT — início"><img src="/assets/logo-bluelt-horizontal.png" alt="BLUELT"></a>
     <div class="nav-links" id="navLinks">
       <a href="#solucao">Como funciona</a>
       <a href="#resultados">Resultados</a>
@@ -649,7 +651,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:#fff}
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="/assets/logo-bluelt.png" alt="BLUELT">
+        <img src="/assets/logo-bluelt-horizontal.png" alt="BLUELT">
         <p>Especialistas em inteligência para compras e planejamento de estoque. Criadores do ODP.</p>
         <p class="foot-legal">
           <strong>BLUELT LTDA</strong><br>
