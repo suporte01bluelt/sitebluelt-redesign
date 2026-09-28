@@ -49,7 +49,7 @@
       "telephone": "+55-42-99819-1259",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Rua Dr. Leopoldo Guimarães da Cunha, 139 - Sala 1 - Oficinas",
+        "streetAddress": "Rua Dr. Leopoldo Guimarães da Cunha, 139 - Sala 3 - Oficinas",
         "addressLocality": "Ponta Grossa",
         "addressRegion": "PR",
         "addressCountry": "BR"
@@ -124,8 +124,10 @@ section{padding:104px 0}
 .reveal.visible{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s,backdrop-filter .3s;padding:18px 0}
-.nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:box-shadow .3s;padding:18px 0}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s;pointer-events:none}
+.nav.scrolled{box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav.scrolled::before{opacity:1}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
 .nav-logo img{height:38px;width:auto}
 .nav-links{display:flex;gap:32px;align-items:center}
@@ -656,7 +658,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:#fff}
         <p class="foot-legal">
           <strong>BLUELT LTDA</strong><br>
           CNPJ 48.338.865/0001-99<br>
-          Rua Dr. Leopoldo Guimarães da Cunha, 139 – Sala 1 – Oficinas<br>
+          Rua Dr. Leopoldo Guimarães da Cunha, 139 – Sala 3 – Oficinas<br>
           Ponta Grossa/PR
         </p>
       </div>
