@@ -1,0 +1,17 @@
+{
+  "topology": { "mode": "mono", "confirmed_at": "2026-07-03T20:28:15Z" },
+  "rsct_version": "2.0.0",
+  "app": {
+    "name": "sitebluelt",
+    "org": "bluelt-23"
+  },
+  "protected_branches": ["main", "master", "test", "dev"],
+  "test_framework": "none detected",
+  "secrets_extra_patterns": [],
+  "install": {
+    "applied_at": "2026-07-03T20:28:15Z",
+    "mode": "CREATE",
+    "setup_commit_sha_before": "4871631d266fdf2840a62d816cc28e76be91863a",
+    "canonical_source_added": false
+  }
+}
