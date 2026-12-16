@@ -1,4 +1,8 @@
-# React + TypeScript + Vite
+# sitebluelt-redesign
+
+Redesign do site da Bluelt para add os novos sistemas
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
