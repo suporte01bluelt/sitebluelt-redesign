@@ -1,0 +1,234 @@
+.operations-story {
+  position: relative;
+  isolation: isolate;
+  background: var(--deep);
+}
+
+.operations-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.operations-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+.operations-frame img,
+.operations-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+  filter: saturate(0.83);
+}
+
+.operations-frame video {
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.operations-frame video[data-ready="true"] {
+  opacity: 1;
+}
+
+.operations-frame::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgb(5 10 19 / 88%), rgb(5 10 19 / 56%)),
+    linear-gradient(0deg, rgb(8 15 29 / 60%), transparent 65%);
+}
+
+.operations-story > .benefits {
+  background: linear-gradient(90deg, rgb(8 15 29 / 18%), rgb(8 15 29 / 43%));
+  border-top: 1px solid var(--line-soft);
+}
+
+.operations-story > .workflow {
+  background: linear-gradient(180deg, rgb(8 15 29 / 46%), rgb(8 15 29 / 78%));
+  border-top: 1px solid var(--line-soft);
+}
+
+.operations-step {
+  display: grid;
+  align-content: center;
+  min-height: min(76svh, 43rem);
+  border-top: 1px solid var(--line-soft);
+  background: linear-gradient(90deg, rgb(8 15 29 / 55%), rgb(8 15 29 / 9%));
+}
+
+.operations-step-copy {
+  max-width: 38rem;
+}
+
+.operations-step-intro {
+  max-width: 40ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: clamp(0.98rem, 1.4vw, 1.125rem);
+}
+
+.operations-step-details {
+  display: grid;
+  gap: 0.85rem 1.4rem;
+  max-width: 34rem;
+  margin-top: clamp(1.15rem, 3vw, 1.85rem);
+}
+
+.operations-step-details > div {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 0.65rem;
+}
+
+.operations-step-details dt {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.operations-step-details dd {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(41rem, 88svh);
+  padding-top: var(--header-height);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  opacity: 0.2;
+  mask-image: linear-gradient(90deg, #000, transparent 83%);
+}
+
+.hero-content {
+  padding-top: 3.2rem;
+  padding-bottom: 4.5rem;
+}
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2.75rem, 12.5vw, 8.75rem);
+  font-weight: 700;
+  line-height: 0.97;
+  letter-spacing: -0.066em;
+  word-spacing: 0.025em;
+}
+.hero h1 em {
+  color: var(--cyan);
+  font-style: normal;
+}
+.hero .section-label {
+  margin-bottom: clamp(1.1rem, 2.5vw, 2rem);
+}
+.hero-intro {
+  max-width: 34ch;
+  margin: 1.5rem 0 1.85rem;
+  color: #d1e1f4;
+  font-size: clamp(1rem, 2vw, 1.23rem);
+  line-height: 1.6;
+}
+.hero-bottom {
+  align-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.6rem;
+  column-gap: 1rem;
+  border-top: 1px solid var(--line-soft);
+  color: #b9cbe0;
+}
+.hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.hero-scroll span {
+  color: var(--cyan);
+  font-size: 1rem;
+}
+.hero-scroll:hover {
+  color: var(--cyan);
+}
+.hero-bottom > p {
+  display: none;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.hero-bottom > p span {
+  margin-inline: 0.45rem;
+  color: var(--cyan);
+}
+
+@media (min-width: 48rem) {
+  .operations-frame::after {
+    background: linear-gradient(
+        90deg,
+        rgb(5 10 19 / 94%),
+        rgb(5 10 19 / 72%) 44%,
+        rgb(5 10 19 / 35%)
+      ), linear-gradient(0deg, rgb(8 15 29 / 56%), transparent 63%);
+  }
+  .hero {
+    min-height: max(43rem, 88svh);
+  }
+  .hero h1 {
+    font-size: clamp(5.2rem, 10vw, 8.75rem);
+  }
+  .hero-bottom > p {
+    display: block;
+  }
+  .operations-step-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .operations-step + .operations-step {
+    background: linear-gradient(
+      90deg,
+      rgb(8 15 29 / 5%) 30%,
+      rgb(8 15 29 / 75%) 70%
+    );
+  }
+  .operations-step + .operations-step .operations-step-copy {
+    margin-inline-start: auto;
+  }
+}
+
+@media (min-width: 80rem) {
+  .hero {
+    min-height: min(88svh, 56rem);
+  }
+  .hero-content {
+    padding-top: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .operations-frame video {
+    display: none;
+  }
+}

@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const preference =
-  "(prefers-reduced-motion: reduce), (max-height: 35rem) and (orientation: landscape)";
+const preference = "(prefers-reduced-motion: reduce)";
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(preference);
@@ -9,12 +8,11 @@ function subscribe(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-export function useStaticFilm() {
+export function useStaticVideo() {
   return useSyncExternalStore(
     subscribe,
     () =>
       window.matchMedia(preference).matches ||
-      typeof window.ResizeObserver !== "function" ||
       typeof window.IntersectionObserver !== "function",
     () => false,
   );

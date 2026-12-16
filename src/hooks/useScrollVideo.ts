@@ -1,69 +1,24 @@
-import { type RefObject, useEffect, useState } from "react";
+import { type RefObject, useEffect } from "react";
 
-interface ScrollVideoOptions {
-  enabled: boolean;
-  track: RefObject<HTMLDivElement>;
-  stage: RefObject<HTMLDivElement>;
-  video: RefObject<HTMLVideoElement>;
-  chapters: readonly { start: number }[];
-}
-
-export function useScrollVideo({
-  enabled,
-  track,
-  stage,
-  video,
-  chapters,
-}: ScrollVideoOptions) {
-  const [chapter, setChapter] = useState(0);
-
+export function useScrollVideo(
+  track: RefObject<HTMLDivElement>,
+  video: RefObject<HTMLVideoElement>,
+  enabled: boolean,
+) {
   useEffect(() => {
     const trackElement = track.current;
-    const stageElement = stage.current;
     const mediaElement = video.current;
-    if (!enabled || !trackElement || !stageElement || !mediaElement) return;
+    if (!enabled || !trackElement || !mediaElement) return;
 
+    const closingSection = trackElement.lastElementChild;
     let frame = 0;
-    let activeChapter = -1;
-    let stickyTop = 0;
-    let distance = 1;
-    let measured = false;
-
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-
-    function update() {
+    let lastTarget: number | undefined;
+    const update = () => {
       frame = 0;
-      if (!trackElement || !stageElement || !mediaElement) return;
-
-      const bounds = trackElement.getBoundingClientRect();
-      if (!measured) {
-        stickyTop = Number.parseFloat(getComputedStyle(stageElement).top) || 0;
-        distance = Math.max(1, bounds.height - stageElement.offsetHeight);
-        measured = true;
-      }
-      const progress = Math.min(
-        1,
-        Math.max(0, (stickyTop - bounds.top) / distance),
-      );
-      const nextChapter = Math.max(
-        0,
-        chapters.findIndex(
-          ({ start }, index) =>
-            progress >= start &&
-            progress < (chapters[index + 1]?.start ?? Number.POSITIVE_INFINITY),
-        ),
-      );
-
-      stageElement.style.setProperty("--film-progress", progress.toFixed(4));
-      if (nextChapter !== activeChapter) {
-        activeChapter = nextChapter;
-        setChapter(nextChapter);
-      }
-
+      const { top, height, bottom } = trackElement.getBoundingClientRect();
       const { duration, currentTime, seeking, readyState } = mediaElement;
       if (
+        bottom <= 0 ||
         seeking ||
         readyState < 1 ||
         !Number.isFinite(duration) ||
@@ -71,41 +26,48 @@ export function useScrollVideo({
       )
         return;
 
-      const target = Math.min(
-        duration * progress,
-        Math.max(0, duration - 0.04),
+      const viewportHeight = mediaElement.clientHeight;
+      const finalFrameHold = Math.min(
+        viewportHeight,
+        closingSection?.clientHeight ?? viewportHeight,
       );
+      const scrollDistance = Math.max(1, height - finalFrameHold);
+      const progress = Math.min(1, Math.max(0, -top / scrollDistance));
+      const lastFrame = Math.max(0, duration - 0.01);
+      const target = Math.min(duration * progress, lastFrame);
+      const difference = Math.abs(currentTime - target);
       if (
-        Math.abs(currentTime - target) >= 0.025 ||
-        (target === 0 && currentTime > 0)
+        target !== lastTarget &&
+        (difference >= 0.025 ||
+          (difference > 0 && (target === 0 || target === lastFrame)))
       ) {
         mediaElement.currentTime = target;
+        lastTarget = target;
       }
-    }
-
-    const measure = () => {
-      measured = false;
-      schedule();
     };
-    const resize = new ResizeObserver(measure);
-    resize.observe(trackElement);
-    resize.observe(stageElement);
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const resize =
+      typeof ResizeObserver === "function"
+        ? new ResizeObserver(schedule)
+        : null;
+    resize?.observe(trackElement);
+    resize?.observe(mediaElement);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", measure);
-    mediaElement.addEventListener("loadedmetadata", measure);
+    window.addEventListener("resize", schedule);
+    mediaElement.addEventListener("loadedmetadata", schedule);
     mediaElement.addEventListener("seeked", schedule);
     schedule();
 
     return () => {
       window.cancelAnimationFrame(frame);
-      resize.disconnect();
+      resize?.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", measure);
-      mediaElement.removeEventListener("loadedmetadata", measure);
+      window.removeEventListener("resize", schedule);
+      mediaElement.removeEventListener("loadedmetadata", schedule);
       mediaElement.removeEventListener("seeked", schedule);
-      stageElement.style.removeProperty("--film-progress");
     };
-  }, [chapters, enabled, stage, track, video]);
-
-  return chapter;
+  }, [enabled, track, video]);
 }

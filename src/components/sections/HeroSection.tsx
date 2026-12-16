@@ -1,11 +1,6 @@
-import { film } from "../../data/film";
-
 export function HeroSection() {
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
-      <div className="hero-art" aria-hidden="true">
-        <img src={film.heroImage} alt="" width="1440" height="810" />
-      </div>
       <div className="hero-grid" aria-hidden="true" />
       <div className="site-container hero-content">
         <p className="section-label">Tecnologia para operações</p>
@@ -21,13 +16,13 @@ export function HeroSection() {
           <a className="button button-primary" href="#services">
             Conheça as soluções <span aria-hidden="true">↗</span>
           </a>
-          <a className="button button-outline" href="#filme">
-            Explore o filme <span aria-hidden="true">↓</span>
+          <a className="button button-outline" href="#solucao">
+            Veja como funciona <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
       <div className="site-container hero-bottom">
-        <a href="#filme" className="hero-scroll">
+        <a href="#beneficios" className="hero-scroll">
           <span aria-hidden="true">↓</span> Role para explorar
         </a>
         <p>

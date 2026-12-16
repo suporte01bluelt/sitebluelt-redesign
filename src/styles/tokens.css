@@ -13,10 +13,7 @@
   --line: #263951;
   --line-soft: rgb(153 185 225 / 21%);
   --paper: #edf4fa;
-  --ink: #0c1a2d;
-  --ink-muted: #445b73;
   --header-glass: rgb(8 15 29 / 94%);
-  --film-shade: linear-gradient(120deg, #0e1c33, #070e1c 75%);
   --section-glow: radial-gradient(
     ellipse at 75% 0%,
     rgb(26 87 157 / 24%),
