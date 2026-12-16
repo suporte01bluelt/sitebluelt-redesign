@@ -8,7 +8,7 @@ export const site = {
   support:
     "https://bluelt.atlassian.net/servicedesk/customer/portal/1/user/login?destination=portal%2F1",
   location: "Ponta Grossa, PR",
-  address: "Rua Dr. Leopoldo Guimarães da Cunha, 139, sala 3, Oficinas",
+  address: "Rua Dr. Leopoldo Guimarães da Cunha, 139, sala 5, Oficinas",
   legalName: "Bluelt Ltda.",
   taxId: "48.338.865/0001-99",
   privacy: "/politica-de-privacidade.html",
