@@ -1,10 +1,5 @@
 import type { Product } from "../../data/products";
 
-const procurement = [
-  "Materiais de manutenção",
-  "Itens de reposição",
-  "Insumos operacionais",
-];
 const dashboard = [
   { period: "Jan", overall: 42, area: 51 },
   { period: "Fev", overall: 57, area: 43 },
@@ -42,18 +37,27 @@ export function ProductPreview({
     );
   }
 
-  if (product.id === "pom") {
+  if (product.id === "po") {
+    const { name, screenshot } = product.features[active];
+
     return (
       <figure className="preview-figure">
-        <div className="preview-board">
-          {product.features.map(({ name }, index) => (
-            <div key={name} data-highlighted={active === index}>
-              <strong>{name}</strong>
-              <span>{procurement[index]}</span>
-            </div>
-          ))}
-        </div>
-        <figcaption>Exemplo ilustrativo de etapas de compra</figcaption>
+        <img
+          className="po-screenshot"
+          src={screenshot.src}
+          width={screenshot.width}
+          height={screenshot.height}
+          alt={screenshot.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Dados fictícios{" "}
+          <a href={screenshot.src} target="_blank" rel="noreferrer">
+            Ampliar imagem<span className="sr-only"> de {name}</span>{" "}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </figcaption>
       </figure>
     );
   }

@@ -25,25 +25,45 @@ export const products = [
     ],
   },
   {
-    id: "pom",
-    name: "POM",
+    id: "po",
+    name: "P.O.",
     category: "Requisições e orçamentos",
     title: "Acompanhe a compra da requisição à conferência.",
     description:
-      "O POM centraliza requisições e orçamentos para dar às equipes visibilidade sobre as etapas do processo de compras.",
+      "O P.O. (Purchase Order) reúne requisições, cotações, ordens de compra e conferência de recebimentos para que a equipe acompanhe o processo em um só lugar.",
     features: [
       {
         name: "Requisição",
-        description: "Organize solicitações de compra em um único lugar.",
+        description:
+          "Acompanhe quais requisições aguardam abertura ou aprovação e quais já estão em andamento.",
+        screenshot: {
+          src: "/assets/po/po-requisicoes.png",
+          width: 1774,
+          height: 887,
+          alt: "Gestão de Requisições do P.O. com exemplos fictícios de abertura, aprovação e acompanhamento de requisições.",
+        },
       },
       {
         name: "Compras",
         description:
-          "Acompanhe a etapa de orçamento e compra de cada requisição.",
+          "Consulte cotações e veja quais ordens de compra estão abertas ou finalizadas.",
+        screenshot: {
+          src: "/assets/po/po-compras.png",
+          width: 1786,
+          height: 880,
+          alt: "Gestão de Compras do P.O. com exemplos fictícios de requisições, cotações e ordens de compra.",
+        },
       },
       {
         name: "Conferência",
-        description: "Acompanhe a conferência dentro do processo operacional.",
+        description:
+          "Acompanhe o recebimento de mercadorias, a conferência dos itens e o lançamento fiscal.",
+        screenshot: {
+          src: "/assets/po/po-recebimento-conferencia.png",
+          width: 1774,
+          height: 887,
+          alt: "Gestão de Recebimento e Conferência do P.O. com exemplos fictícios de recebimento, conferência e lançamento fiscal.",
+        },
       },
     ],
   },

@@ -174,7 +174,15 @@
   --highlight-width: 8%;
 }
 
-.preview-board,
+.po-screenshot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  border-radius: var(--radius-small);
+  background: var(--deep);
+}
+
 .preview-finance,
 .preview-chart {
   min-height: 11rem;
@@ -182,39 +190,6 @@
   border-radius: var(--radius-small);
   padding: 0.65rem;
   background: var(--night);
-}
-.preview-board {
-  display: grid;
-  gap: 0.35rem;
-}
-.preview-board > div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 100%;
-  padding: 0.4rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-small);
-  transition: background var(--duration-fast), border-color var(--duration-fast);
-}
-.preview-board strong {
-  color: var(--text);
-  font-size: clamp(0.72rem, 1.5vw, 0.88rem);
-  overflow-wrap: anywhere;
-}
-.preview-board span {
-  align-self: start;
-  border-radius: 0.25rem;
-  padding: 0.35rem;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: clamp(0.62rem, 1.4vw, 0.79rem);
-  overflow-wrap: anywhere;
-}
-.preview-board [data-highlighted="true"] {
-  background: #142e44;
-  border-color: var(--blue);
 }
 .preview-chart {
   display: flex;
@@ -487,13 +462,6 @@
 }
 
 @media (min-width: 35rem) {
-  .preview-board {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .preview-board > div {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
   .client-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

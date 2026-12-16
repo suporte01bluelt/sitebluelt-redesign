@@ -19,7 +19,7 @@ export const film = {
       start: 0.4,
       title: "Cada etapa pode ser acompanhada.",
       description:
-        "O POM organiza requisições e dá visibilidade ao processo de compra.",
+        "O P.O. organiza requisições e dá visibilidade ao processo de compra.",
     },
     {
       start: 0.78,

@@ -22,7 +22,7 @@ O botão fixo do header leva à seção de contato, onde o WhatsApp e o e-mail t
 
 1. Consolidar a entrada React, manter contratos de navegação e centralizar conteúdo.
 2. Aplicar tokens e implementar o header, o hero e a experiência cinematográfica.
-3. Apresentar ODP, POM, BI e gestão financeira com detalhes verificáveis. Reintegrar fluxo, benefícios, segmentos, clientes, sobre, contato e rodapé.
+3. Apresentar ODP, P.O. (Purchase Order), BI e gestão financeira com detalhes verificáveis. Reintegrar fluxo, benefícios, segmentos, clientes, sobre, contato e rodapé.
 4. Validar compilação, Biome, links, responsividade em 320, 375, 768, 1024, 1440 e 1920 px, navegação por teclado, movimento reduzido e avanço e retrocesso do filme.
 
 O aceite requer uma página navegável e legível sem animações, CTAs com destinos válidos, ausência de rolagem horizontal, nenhuma regressão conhecida nas políticas ou âncoras, metadados de produção preservados e build compatível com Netlify.
