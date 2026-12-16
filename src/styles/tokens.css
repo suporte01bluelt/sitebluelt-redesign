@@ -1,0 +1,45 @@
+:root {
+  --night: #080f1d;
+  --deep: #050a13;
+  --surface: #101b2e;
+  --surface-raised: #15253b;
+  --white: #f6faff;
+  --text: #eef4fc;
+  --muted: #aabbd1;
+  --cyan: #71dfff;
+  --cyan-strong: #a2ebff;
+  --blue: #2d7feb;
+  --focus: #8ce9ff;
+  --line: #263951;
+  --line-soft: rgb(153 185 225 / 21%);
+  --paper: #edf4fa;
+  --ink: #0c1a2d;
+  --ink-muted: #445b73;
+  --header-glass: rgb(8 15 29 / 94%);
+  --film-shade: linear-gradient(120deg, #0e1c33, #070e1c 75%);
+  --section-glow: radial-gradient(
+    ellipse at 75% 0%,
+    rgb(26 87 157 / 24%),
+    transparent 60%
+  );
+  --shadow-panel: 0 1.5rem 4rem rgb(0 0 0 / 24%);
+  --radius-small: 0.45rem;
+  --radius-panel: 0.85rem;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: Sora, Inter, system-ui, sans-serif;
+  --site-width: 80rem;
+  --gutter: clamp(1.125rem, 4.5vw, 4rem);
+  --section-space: clamp(3.75rem, 8vw, 7.5rem);
+  --header-height: 4.5rem;
+  --duration-fast: 180ms;
+  --duration-normal: 360ms;
+  --ease-out: cubic-bezier(0.2, 0.65, 0.25, 1);
+  --layer-header: 20;
+  --layer-skip: 30;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 5.25rem;
+  }
+}

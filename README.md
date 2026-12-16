@@ -1,54 +1,43 @@
 # sitebluelt-redesign
 
-Redesign do site da Bluelt para add os novos sistemas
+Redesign do site da Bluelt para add os novos sistemas.
 
-## React + TypeScript + Vite
+## Executar localmente
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Compilar e validar
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```sh
+npm exec -- biome check src
+npm run build
+npm run preview
 ```
+
+O build usa TypeScript e Vite, gera `dist/` e pré-renderiza a página inicial para que a proposta de valor, os contatos e o conteúdo institucional estejam disponíveis no HTML. O React hidrata essa página no navegador. A publicação no Netlify continua usando `dist/` e as regras de `public/_redirects`.
+
+## Organização
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/components/` | Layout, seções, animação do vídeo e demonstrações de produtos |
+| `src/config/site.ts` | Contatos, navegação e links institucionais |
+| `src/data/` | Produtos, clientes, fluxo, benefícios e capítulos do filme |
+| `src/styles/` | Tokens, layout, experiência cinematográfica e estilos das seções |
+| `public/assets/` | Logotipos, tela de demonstração do ODP e imagem de compartilhamento |
+| `public/videos/` | Vídeo para navegação por rolagem e imagens extraídas do original |
+| `public/1215.mp4` | Arquivo institucional original |
+| `documentation/redesign-plan.md` | Diagnóstico, plano e critérios de aceitação |
+
+## Atualizar o vídeo
+
+Preserve o arquivo original e exporte uma cópia H.264 em MP4, sem áudio, com metadados no início e quadros-chave curtos. A cópia atual usa 720p e um quadro-chave a cada seis quadros a 30 fps. Atualize os caminhos e os capítulos em `src/data/film.ts`. Os capítulos usam proporções entre 0 e 1 do vídeo, e não números de quadros.
+
+Atualize as imagens WebP em `public/videos/posters/` se mudar o filme. Caso mude o caminho da imagem de abertura, atualize também seu pré-carregamento em `index.html`. O componente usa `position: sticky` e atualiza `currentTime` a partir da distância rolada, sem capturar eventos de navegação. Com movimento reduzido, tela horizontal baixa ou erro de mídia, a seção oferece o poster e a versão textual.
+
+## Manutenção do conteúdo
+
+Ao atualizar produtos e clientes, use conteúdo confirmado e dados de demonstração identificados. Preserve os destinos públicos e mantenha os metadados de `index.html`, o sitemap e os redirecionamentos alinhados com o domínio oficial.

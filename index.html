@@ -1,712 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ODP — Gestão de Estoque, Inteligência de Compras e Reposição Multi-Filial | BLUELT</title>
-<meta name="description" content="Planejamento de estoque, inteligência de compras e reposição entre filiais. O ODP usa seu ERP para mostrar o que comprar, quando e para onde — sem capital parado.">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="author" content="BLUELT Gestão Inteligente">
-<meta name="theme-color" content="#0E3A47">
-<link rel="canonical" href="https://bluelt.com.br/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="BLUELT">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="ODP — Inteligência para Compras e Estoque | BLUELT">
-<meta property="og:description" content="Planejamento de estoque, compras e distribuição multi-filial. O ODP mostra o que comprar, quando e para onde — a partir do seu ERP atual.">
-<meta property="og:url" content="https://bluelt.com.br/">
-<meta property="og:image" content="https://bluelt.com.br/assets/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ODP — Inteligência para compras e estoque, por BLUELT">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ODP — Inteligência para Compras e Estoque | BLUELT">
-<meta name="twitter:description" content="Planejamento de estoque, compras e distribuição multi-filial. O ODP mostra o que comprar, quando e para onde — a partir do seu ERP atual.">
-<meta name="twitter:image" content="https://bluelt.com.br/assets/og-cover.png">
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/assets/logo-odp.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://bluelt.com.br/#organization",
-      "name": "BLUELT Gestão Inteligente",
-      "legalName": "BLUELT LTDA",
-      "taxID": "48.338.865/0001-99",
-      "url": "https://bluelt.com.br/",
-      "logo": "https://bluelt.com.br/assets/logo-bluelt.png",
-      "description": "Especialistas em inteligência para compras e planejamento de estoque. Criadores do ODP.",
-      "email": "comercial@bluelt.com.br",
-      "telephone": "+55-42-99819-1259",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Rua Dr. Leopoldo Guimarães da Cunha, 139 - Sala 3 - Oficinas",
-        "addressLocality": "Ponta Grossa",
-        "addressRegion": "PR",
-        "addressCountry": "BR"
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluelt | Gestão de compras, estoque e inteligência de dados</title>
+    <meta name="description" content="Tecnologia para gestão de compras, planejamento de estoque, requisições, BI e finanças. Conheça as soluções da Bluelt, criadora do ODP.">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+    <meta name="author" content="Bluelt Gestão Inteligente">
+    <meta name="theme-color" content="#080f1d">
+    <link rel="canonical" href="https://bluelt.com.br/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bluelt">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Bluelt | Gestão de compras, estoque e inteligência de dados">
+    <meta property="og:description" content="Conheça as soluções da Bluelt para planejamento de estoque, compras, BI e gestão financeira.">
+    <meta property="og:url" content="https://bluelt.com.br/">
+    <meta property="og:image" content="https://bluelt.com.br/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ODP, inteligência para compras e estoque por Bluelt">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bluelt | Gestão de compras, estoque e inteligência de dados">
+    <meta name="twitter:description" content="Soluções para compras, estoque, BI e gestão financeira.">
+    <meta name="twitter:image" content="https://bluelt.com.br/assets/og-cover.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" as="image" href="/videos/posters/bluelt-hero.webp" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://bluelt.com.br/#organization",
+            "name": "Bluelt Gestão Inteligente",
+            "legalName": "BLUELT LTDA",
+            "taxID": "48.338.865/0001-99",
+            "url": "https://bluelt.com.br/",
+            "logo": "https://bluelt.com.br/assets/logo-bluelt.png",
+            "description": "Desenvolve software para compras, estoque, gestão financeira e análise de dados.",
+            "email": "comercial@bluelt.com.br",
+            "telephone": "+55-42-99819-1259",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rua Dr. Leopoldo Guimarães da Cunha, 139, sala 3, Oficinas",
+              "addressLocality": "Ponta Grossa",
+              "addressRegion": "PR",
+              "addressCountry": "BR"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://bluelt.com.br/#website",
+            "url": "https://bluelt.com.br/",
+            "name": "Bluelt",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://bluelt.com.br/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ODP",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://bluelt.com.br/#services",
+            "image": "https://bluelt.com.br/assets/og-cover.png",
+            "description": "Usa dados do ERP para apoiar compras de estoque, reposição e remanejamento entre unidades.",
+            "publisher": { "@id": "https://bluelt.com.br/#organization" }
+          }
+        ]
       }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://bluelt.com.br/#website",
-      "url": "https://bluelt.com.br/",
-      "name": "BLUELT — ODP",
-      "inLanguage": "pt-BR",
-      "publisher": { "@id": "https://bluelt.com.br/#organization" }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "ODP — Inteligência para Compras e Estoque",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "url": "https://bluelt.com.br/",
-      "image": "https://bluelt.com.br/assets/og-cover.png",
-      "description": "Plataforma de planejamento de estoque, inteligência de compras e distribuição multi-filial. A partir dos dados do ERP, recomenda o que comprar, quanto, quando e para onde transferir — reduzindo capital parado, rupturas e estoque obsoleto.",
-      "publisher": { "@id": "https://bluelt.com.br/#organization" },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "BRL",
-        "description": "Demonstração gratuita"
-      }
-    }
-  ]
-}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --petrol:#0E3A47;
-  --petrol-deep:#092832;
-  --graphite:#10161F;
-  --ink:#0B1220;
-  --cyan:#17C3DB;
-  --cyan-soft:#E6F9FC;
-  --slate:#5B6B7A;
-  --line:#E8EDF1;
-  --bg:#FFFFFF;
-  --bg-soft:#F7FAFB;
-  --radius:18px;
-  --shadow-sm:0 1px 2px rgba(11,18,32,.06),0 4px 16px rgba(11,18,32,.05);
-  --shadow-lg:0 8px 30px rgba(9,40,50,.12),0 30px 80px rgba(9,40,50,.10);
-  --font-body:'Inter',system-ui,-apple-system,sans-serif;
-  --font-display:'Sora','Inter',sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{text-decoration:none;color:inherit}
-::selection{background:var(--cyan);color:#fff}
-
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--petrol);background:var(--cyan-soft);border:1px solid rgba(23,195,219,.25);padding:7px 14px;border-radius:100px;margin-bottom:20px}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
-h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em}
-.section-title{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:700;line-height:1.15;color:var(--graphite);max-width:720px}
-.section-sub{margin-top:16px;font-size:1.08rem;line-height:1.65;color:var(--slate);max-width:640px}
-section{padding:104px 0}
-@media(max-width:768px){section{padding:72px 0}}
-
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-.reveal.visible{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
-
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:box-shadow .3s;padding:18px 0}
-.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s;pointer-events:none}
-.nav.scrolled{box-shadow:0 1px 0 var(--line);padding:12px 0}
-.nav.scrolled::before{opacity:1}
-.nav-inner{display:flex;align-items:center;justify-content:space-between}
-.nav-logo img{height:38px;width:auto}
-.nav-links{display:flex;gap:32px;align-items:center}
-.nav-links a{font-size:.92rem;font-weight:500;color:var(--slate);transition:color .2s}
-.nav-links a:hover{color:var(--petrol)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;border-radius:12px;padding:13px 26px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none}
-.btn-primary{background:var(--petrol);color:#fff;box-shadow:0 4px 14px rgba(14,58,71,.28)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(14,58,71,.35);background:var(--petrol-deep)}
-.btn-primary .arrow{transition:transform .2s}
-.btn-primary:hover .arrow{transform:translateX(3px)}
-.btn-ghost{background:transparent;color:var(--petrol);border:1.5px solid var(--line)}
-.btn-ghost:hover{border-color:var(--cyan);color:var(--petrol);background:var(--cyan-soft)}
-.btn-nav{padding:10px 20px;font-size:.88rem}
-.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:#fff}
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.hamburger span{display:block;width:22px;height:2px;background:var(--graphite);margin:5px 0;border-radius:2px;transition:.3s}
-@media(max-width:900px){
-  .nav-links{position:fixed;inset:0;background:#fff;flex-direction:column;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
-  .nav-links.open{transform:none}
-  .nav-links a{font-size:1.2rem}
-  .nav-logo img{height:42px}
-  .hamburger{display:block;z-index:101}
-  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .hamburger.open span:nth-child(2){opacity:0}
-  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-}
-
-.hero{padding:180px 0 110px;position:relative;background:
-  radial-gradient(900px 500px at 85% -10%,rgba(23,195,219,.10),transparent 60%),
-  radial-gradient(700px 400px at -10% 20%,rgba(14,58,71,.07),transparent 60%),#fff}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;line-height:1.08;color:var(--graphite)}
-.hero h1 .past{color:#9AA7B4}
-.hero h1 .highlight{background:linear-gradient(90deg,var(--petrol),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin-top:22px;font-size:1.15rem;line-height:1.65;color:var(--slate);max-width:520px}
-.hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
-.hero-trust{margin-top:44px;display:flex;gap:28px;flex-wrap:wrap}
-.hero-trust .t{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--slate);font-weight:500}
-.hero-trust .t svg{width:16px;height:16px;stroke:var(--cyan)}
-
-.flow-card{background:var(--graphite);border-radius:24px;padding:36px 32px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.flow-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 80% 0%,rgba(23,195,219,.14),transparent 65%)}
-.flow-card .fc-head{display:flex;align-items:center;gap:12px;margin-bottom:28px;position:relative}
-.flow-card .fc-head img{width:44px;height:44px;border-radius:11px}
-.flow-card .fc-head .name{color:#fff;font-weight:700;font-family:var(--font-display);font-size:1.05rem}
-.flow-card .fc-head .sub{color:#7d8b99;font-size:.78rem;margin-top:2px}
-.flow-node{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;position:relative}
-.flow-node .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-.flow-node .lbl{color:#DDE6EC;font-size:.92rem;font-weight:600}
-.flow-node .tag{margin-left:auto;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:#7d8b99;text-transform:uppercase}
-.flow-connector{width:2px;height:26px;margin:0 auto;background:linear-gradient(var(--cyan),rgba(23,195,219,.15));position:relative}
-.flow-connector::after{content:"";position:absolute;left:50%;top:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--cyan);animation:drip 1.8s infinite}
-@keyframes drip{0%{top:-4px;opacity:0}25%{opacity:1}100%{top:100%;opacity:0}}
-.pain-chips{display:flex;gap:8px;flex-wrap:wrap;position:relative}
-.pain-chip{font-size:.8rem;font-weight:600;color:#ffb0a8;background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.35);border-radius:100px;padding:8px 15px;opacity:0;transform:translateY(8px);animation:chipIn .5s forwards}
-.pain-chip:nth-child(1){animation-delay:.1s}
-.pain-chip:nth-child(2){animation-delay:.25s}
-.pain-chip:nth-child(3){animation-delay:.4s}
-.flow-node.odp{background:linear-gradient(120deg,rgba(23,195,219,.16),rgba(23,195,219,.05));border-color:rgba(23,195,219,.4)}
-.flow-node.odp .lbl{color:#fff}
-.flow-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0;position:relative}
-.action-chip{border-radius:12px;padding:12px 14px;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#DDE6EC;opacity:0;transform:translateY(10px);animation:chipIn .6s forwards}
-.action-chip:nth-child(1){animation-delay:.4s}
-.action-chip:nth-child(2){animation-delay:.7s}
-.action-chip:nth-child(3){animation-delay:1s}
-.action-chip:nth-child(4){animation-delay:1.3s}
-@keyframes chipIn{to{opacity:1;transform:none}}
-.action-chip .ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.7rem;flex-shrink:0}
-.chip-buy .ic{background:rgba(46,204,113,.18);color:#2ecc71}
-.chip-transfer .ic{background:rgba(23,195,219,.18);color:var(--cyan)}
-.chip-priority .ic{background:rgba(241,196,15,.18);color:#f1c40f}
-.chip-stop .ic{background:rgba(231,76,60,.18);color:#e74c3c}
-@media(max-width:900px){
-  .hero{padding:140px 0 80px}
-  .hero-grid{grid-template-columns:1fr;gap:48px}
-  .hero p{max-width:100%}
-}
-
-.custo{background:#fff;padding:120px 0}
-.custo .section-title{max-width:640px}
-.custo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:72px}
-.custo-card{border-radius:24px;padding:48px 36px;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--bg-soft);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
-.custo-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-.custo-card .big{font-family:var(--font-display);font-size:3.4rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--line);position:absolute;top:34px;left:36px;transition:color .3s}
-.custo-card:hover .big{color:var(--cyan)}
-.custo-card h3{font-size:1.3rem;font-weight:700;color:var(--graphite)}
-.custo-card p{margin-top:10px;font-size:.95rem;line-height:1.6;color:var(--slate)}
-@media(max-width:900px){.custo-grid{grid-template-columns:1fr}.custo-card{min-height:auto;padding:80px 30px 36px}}
-
-.problema{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.prob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:56px}
-.prob-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .25s,box-shadow .25s,border-color .25s}
-.prob-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:rgba(23,195,219,.4)}
-.prob-card .ico{width:44px;height:44px;border-radius:12px;background:var(--cyan-soft);display:grid;place-items:center;margin-bottom:18px}
-.prob-card .ico svg{width:22px;height:22px;stroke:var(--petrol)}
-.prob-card h3{font-size:1.02rem;font-weight:700;color:var(--graphite);margin-bottom:8px}
-.prob-card p{font-size:.88rem;line-height:1.55;color:var(--slate)}
-
-.solucao .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:64px;position:relative}
-.step{text-align:center;padding:0 14px;position:relative}
-.step .badge{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .25s,border-color .25s}
-.step:hover .badge{transform:translateY(-4px) scale(1.05);border-color:var(--cyan)}
-.step .badge svg{width:26px;height:26px;stroke:var(--petrol)}
-.step.core .badge{background:var(--graphite);border-color:var(--graphite)}
-.step.core .badge svg{stroke:var(--cyan)}
-.step h3{font-size:.98rem;font-weight:700;color:var(--graphite)}
-.step p{font-size:.82rem;color:var(--slate);margin-top:6px;line-height:1.5}
-.step:not(:last-child)::after{content:"";position:absolute;top:32px;right:-11px;width:22px;height:2px;background:linear-gradient(90deg,var(--cyan),rgba(23,195,219,.2))}
-@media(max-width:900px){
-  .solucao .steps{grid-template-columns:1fr;gap:36px;max-width:380px;margin-left:auto;margin-right:auto}
-  .step:not(:last-child)::after{top:auto;bottom:-26px;right:auto;left:50%;width:2px;height:16px;margin-left:-1px;background:linear-gradient(var(--cyan),rgba(23,195,219,.2))}
-}
-.product-shot{margin-top:80px;position:relative}
-.product-shot .frame{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#fff}
-.product-shot .frame .bar{display:flex;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
-.product-shot .frame .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
-.product-shot .frame .bar i:nth-child(1){background:#f5847a}
-.product-shot .frame .bar i:nth-child(2){background:#f5c97a}
-.product-shot .frame .bar i:nth-child(3){background:#7ad48f}
-.product-shot .caption{text-align:center;margin-top:20px;font-size:.88rem;color:var(--slate)}
-
-.stats{padding:88px 0;background:#fff}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
-.stat-card{border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
-.stat-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),var(--petrol));opacity:0;transition:opacity .25s}
-.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:rgba(23,195,219,.4)}
-.stat-card:hover::after{opacity:1}
-.stat-card .value{font-family:var(--font-display);font-size:clamp(2.3rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;color:var(--graphite);display:flex;align-items:baseline;gap:2px}
-.stat-card .value .sign{font-size:.55em;color:var(--cyan);font-weight:700}
-.stat-card .value.down .sign{color:#2ecc71}
-.stat-card h3{font-size:.95rem;font-weight:700;color:var(--graphite);margin-top:12px}
-.stat-card p{font-size:.84rem;color:var(--slate);margin-top:6px;line-height:1.5}
-.stats .note{margin-top:28px;font-size:.8rem;color:var(--slate)}
-@media(max-width:900px){.stats-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.stats-grid{grid-template-columns:1fr}}
-
-.beneficios{background:var(--graphite);color:#fff;position:relative;overflow:hidden}
-.beneficios::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 90% 10%,rgba(23,195,219,.10),transparent 60%)}
-.beneficios .section-title{color:#fff}
-.beneficios .section-sub{color:#94A3B1}
-.ben-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:56px;position:relative}
-.ben-card{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);border-radius:var(--radius);padding:30px 26px;transition:background .25s,border-color .25s,transform .25s}
-.ben-card:hover{background:rgba(23,195,219,.07);border-color:rgba(23,195,219,.35);transform:translateY(-3px)}
-.ben-card .num{font-family:var(--font-display);font-size:2rem;font-weight:800;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ben-card h3{font-size:1.02rem;font-weight:700;margin-top:10px}
-.ben-card p{font-size:.88rem;color:#94A3B1;margin-top:8px;line-height:1.55}
-
-.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:8px}
-.dif-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
-.dif-item{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.92rem;color:var(--graphite);transition:border-color .2s,transform .2s}
-.dif-item:hover{border-color:var(--cyan);transform:translateX(3px)}
-.dif-item svg{width:18px;height:18px;stroke:var(--cyan);flex-shrink:0}
-.dif-visual{background:linear-gradient(160deg,var(--petrol),var(--petrol-deep));border-radius:24px;padding:40px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.dif-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 200px at 90% 0%,rgba(23,195,219,.25),transparent 60%)}
-.dif-visual h3{font-size:1.35rem;font-weight:700;position:relative}
-.dif-visual p{margin-top:14px;color:#B8CDD5;font-size:.95rem;line-height:1.65;position:relative}
-.dif-visual .rec{margin-top:28px;display:flex;flex-direction:column;gap:10px;position:relative}
-.dif-visual .rec-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 16px;font-size:.86rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.dif-visual .rec-item b{font-weight:600}
-.dif-visual .pill{font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.05em;white-space:nowrap}
-.pill-green{background:rgba(46,204,113,.2);color:#7bedaa}
-.pill-cyan{background:rgba(23,195,219,.2);color:#8ae8f5}
-.pill-red{background:rgba(231,76,60,.22);color:#ffb0a8}
-.pill-yellow{background:rgba(241,196,15,.2);color:#ffe08a}
-@media(max-width:900px){.dif-grid{grid-template-columns:1fr;gap:48px}}
-
-.segmentos{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.seg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:52px}
-.seg-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 20px;text-align:center;transition:transform .25s,box-shadow .25s,border-color .25s}
-.seg-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm);border-color:rgba(23,195,219,.45)}
-.seg-card .ico{width:48px;height:48px;margin:0 auto 16px;border-radius:14px;background:var(--cyan-soft);display:grid;place-items:center}
-.seg-card .ico svg{width:24px;height:24px;stroke:var(--petrol)}
-.seg-card h3{font-size:.92rem;font-weight:700;color:var(--graphite);line-height:1.4}
-
-.dep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:56px}
-.dep-card{border:1px solid var(--line);border-radius:22px;padding:36px 32px;background:#fff;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:22px;transition:transform .25s,box-shadow .25s}
-.dep-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.dep-card .quote{font-size:1.02rem;line-height:1.7;color:var(--graphite);font-weight:500}
-.dep-card .quote::before{content:"“";font-family:var(--font-display);font-size:2.6rem;line-height:0;display:block;color:var(--cyan);margin-bottom:18px}
-.clients-strip{display:flex;align-items:center;gap:36px 48px;flex-wrap:wrap;margin-top:44px}
-.clients-strip img{height:48px;width:auto;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s,transform .3s}
-.clients-strip img:hover{filter:none;opacity:1;transform:translateY(-2px)}
-
-.cta-final{padding:0}
-.cta-box{background:linear-gradient(150deg,var(--graphite) 20%,var(--petrol-deep));border-radius:28px;padding:88px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;margin:104px 0}
-.cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -20%,rgba(23,195,219,.22),transparent 65%)}
-.cta-box h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;max-width:680px;margin:0 auto;position:relative;line-height:1.2}
-.cta-box p{margin:18px auto 0;max-width:520px;color:#94A3B1;font-size:1.05rem;position:relative}
-.cta-box .btn{margin-top:38px;position:relative;background:var(--cyan);color:var(--graphite);font-weight:700;box-shadow:0 6px 26px rgba(23,195,219,.4)}
-.cta-box .btn:hover{background:#2fd2e8;transform:translateY(-2px)}
-
-.wa-float{position:fixed;right:24px;bottom:24px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 24px rgba(37,211,102,.45);transition:transform .25s,box-shadow .25s;animation:waIn .6s .8s backwards}
-.wa-float:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 32px rgba(37,211,102,.55)}
-.wa-float svg{width:30px;height:30px;fill:#fff}
-@keyframes waIn{from{opacity:0;transform:translateY(16px)}}
-.cta-box .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
-.cta-box .btn-wa{margin-top:38px;background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
-.cta-box .btn-wa:hover{background:rgba(37,211,102,.18);border-color:#25D366;transform:translateY(-2px)}
-.cta-box .btn-wa svg{width:19px;height:19px;fill:currentColor}
-@media(max-width:520px){.wa-float{right:16px;bottom:16px}}
-
-footer{border-top:1px solid var(--line);padding:64px 0 40px;background:#fff}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
-.foot-brand img{height:36px;width:auto;margin-bottom:16px}
-.foot-brand p{font-size:.88rem;color:var(--slate);line-height:1.6;max-width:300px}
-.foot-legal{margin-top:16px;font-size:.8rem;color:var(--slate);line-height:1.7;max-width:320px}
-.foot-legal strong{color:var(--graphite);font-weight:600}
-.foot-bottom a{color:var(--slate);transition:color .2s}
-.foot-bottom a:hover{color:var(--petrol)}
-.foot-col h4{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite);margin-bottom:18px}
-.foot-col a{display:block;font-size:.9rem;color:var(--slate);margin-bottom:12px;transition:color .2s}
-.foot-col a:hover{color:var(--petrol)}
-.foot-bottom{margin-top:52px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--slate)}
-@media(max-width:768px){.foot-grid{grid-template-columns:1fr;gap:36px}}
-</style>
-</head>
-<body>
-
-<nav class="nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#" class="nav-logo" aria-label="BLUELT — início"><img src="/assets/logo-bluelt-horizontal.png" alt="BLUELT"></a>
-    <div class="nav-links" id="navLinks">
-      <a href="#solucao">Como funciona</a>
-      <a href="#resultados">Resultados</a>
-      <a href="#beneficios">Benefícios</a>
-      <a href="#segmentos">Segmentos</a>
-      <a href="#depoimentos">Clientes</a>
-      <a href="#demo" class="btn btn-primary btn-nav">Solicitar demonstração</a>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">ODP · Inteligência para Compras e Estoque</div>
-      <h1>
-        Seu estoque pode estar<br>
-        <span class="highlight">consumindo o lucro</span> da sua empresa.
-      </h1>
-      <p>Reduza capital parado, evite rupturas e descubra o que comprar, quando comprar e para onde distribuir.</p>
-      <div class="hero-cta">
-        <a href="#demo" class="btn btn-primary">Descobrir como resolver <span class="arrow">→</span></a>
-        <a href="#solucao" class="btn btn-ghost">Ver como funciona</a>
-      </div>
-      <div class="hero-trust">
-        <div class="t"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Reduz capital parado</div>
-        <div class="t"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Evita ruptura</div>
-        <div class="t"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Funciona com seu ERP atual</div>
-      </div>
-    </div>
-
-    <div class="flow-card">
-      <div class="fc-head">
-        <img src="/assets/logo-odp.png" alt="ODP">
-        <div>
-          <div class="name">ODP</div>
-          <div class="sub">Motor de recomendação em tempo real</div>
-        </div>
-      </div>
-      <div class="pain-chips">
-        <span class="pain-chip">Excesso</span>
-        <span class="pain-chip">Ruptura</span>
-        <span class="pain-chip">Filial sem estoque</span>
-      </div>
-      <div class="flow-connector"></div>
-      <div class="flow-node odp">
-        <span class="dot" style="background:var(--cyan);box-shadow:0 0 12px var(--cyan)"></span>
-        <span class="lbl">ODP — Inteligência de estoque</span>
-        <span class="tag" style="color:var(--cyan)">Analisando</span>
-      </div>
-      <div class="flow-connector"></div>
-      <div class="flow-actions">
-        <div class="action-chip chip-buy"><span class="ic">▲</span> Comprar</div>
-        <div class="action-chip chip-transfer"><span class="ic">⇄</span> Transferir</div>
-        <div class="action-chip chip-priority"><span class="ic">★</span> Priorizar</div>
-        <div class="action-chip chip-stop"><span class="ic">✕</span> Não comprar</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section class="custo" id="custo">
-  <div class="container">
-    <div class="eyebrow reveal">O custo invisível do estoque</div>
-    <h2 class="section-title reveal d1">O estoque deveria gerar lucro. Não consumir caixa.</h2>
-    <p class="section-sub reveal d2">Produtos parados, compras no feeling e filiais desbalanceadas drenam capital todos os dias. O problema raramente aparece em um único relatório — mas aparece no caixa.</p>
-    <div class="custo-grid">
-      <div class="custo-card reveal d1">
-        <span class="big">01</span>
-        <h3>Dinheiro parado</h3>
-        <p>Produtos que não giram ocupam espaço, capital e atenção.</p>
-      </div>
-      <div class="custo-card reveal d2">
-        <span class="big">02</span>
-        <h3>Venda perdida</h3>
-        <p>O item existe na rede, mas não está onde o cliente precisa.</p>
-      </div>
-      <div class="custo-card reveal d3">
-        <span class="big">03</span>
-        <h3>Compra errada</h3>
-        <p>A decisão depende de planilhas, experiência e urgência.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="problema">
-  <div class="container">
-    <div class="eyebrow reveal">O problema</div>
-    <h2 class="section-title reveal d1">O problema nunca foi apenas comprar. É decidir bem.</h2>
-    <p class="section-sub reveal d2">Toda compra errada começa antes do pedido: começa na falta de inteligência para interpretar estoque, giro, demanda e filiais.</p>
-    <div class="prob-grid">
-      <div class="prob-card reveal d1">
-        <div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
-        <h3>Comprar demais</h3>
-        <p>Capital vira estoque que não gira.</p>
-      </div>
-      <div class="prob-card reveal d2">
-        <div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>Comprar tarde</h3>
-        <p>A ruptura acontece antes do pedido chegar.</p>
-      </div>
-      <div class="prob-card reveal d3">
-        <div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg></div>
-        <h3>Comprar errado</h3>
-        <p>O item errado, na quantidade errada.</p>
-      </div>
-      <div class="prob-card reveal d4">
-        <div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
-        <h3>Distribuir errado</h3>
-        <p>Sobra em uma filial, falta na outra.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="solucao" id="solucao">
-  <div class="container">
-    <div class="eyebrow reveal">Como funciona</div>
-    <h2 class="section-title reveal d1">Seu ERP registra o passado. O ODP mostra o que fazer amanhã.</h2>
-    <p class="section-sub reveal d2">O ODP não substitui seu ERP. Ele usa os dados que você já tem para recomendar ações práticas de compra, transferência e priorização.</p>
-
-    <div class="steps">
-      <div class="step reveal d1">
-        <div class="badge"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-        <h3>ERP atual</h3>
-        <p>Os dados que sua empresa já gera todos os dias.</p>
-      </div>
-      <div class="step core reveal d2">
-        <div class="badge"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 017-7zM9 21h6"/></svg></div>
-        <h3>ODP analisa</h3>
-        <p>Demanda, giro, lead time, sazonalidade e filiais.</p>
-      </div>
-      <div class="step reveal d3">
-        <div class="badge"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-        <h3>Recomenda ações</h3>
-        <p>O que comprar, quanto, quando e para onde.</p>
-      </div>
-      <div class="step reveal d4">
-        <div class="badge"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div>
-        <h3>Comprador aprova</h3>
-        <p>A decisão final continua com o seu time.</p>
-      </div>
-      <div class="step reveal d5">
-        <div class="badge"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/></svg></div>
-        <h3>Resultado no caixa</h3>
-        <p>Menos capital parado, mais giro e mais venda.</p>
-      </div>
-    </div>
-
-    <div class="product-shot reveal">
-      <div class="frame">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <img src="/assets/analise-compra.png" alt="Tela de Análise de Compra do ODP" loading="lazy">
-      </div>
-      <p class="caption">Análise de compra do ODP: tendência, previsão de demanda e quantidade recomendada — por rede e por filial.</p>
-    </div>
-  </div>
-</section>
-
-<section class="stats" id="resultados">
-  <div class="container">
-    <div class="eyebrow reveal">Resultados</div>
-    <h2 class="section-title reveal d1">Quando a compra melhora, o caixa sente.</h2>
-    <p class="section-sub reveal d2">O impacto aparece em menos estoque parado, mais disponibilidade e decisões mais seguras.</p>
-    <div class="stats-grid">
-      <div class="stat-card reveal d1">
-        <div class="value"><span class="sign">+</span><span class="counter" data-target="5">0</span>%</div>
-        <h3>Aumento em vendas</h3>
-        <p>Mais disponibilidade converte diretamente em faturamento.</p>
-      </div>
-      <div class="stat-card reveal d2">
-        <div class="value down"><span class="sign">−</span><span class="counter" data-target="30">0</span>%</div>
-        <h3>Redução do valor total de estoque</h3>
-        <p>Capital liberado para o caixa da empresa.</p>
-      </div>
-      <div class="stat-card reveal d3">
-        <div class="value down"><span class="sign">−</span><span class="counter" data-target="50">0</span>%</div>
-        <h3>Redução de estoque obsoleto</h3>
-        <p>Menos itens sem giro consumindo espaço e capital.</p>
-      </div>
-      <div class="stat-card reveal d4">
-        <div class="value"><span class="sign">+</span><span class="counter" data-target="20">0</span>%</div>
-        <h3>Aumento na disponibilidade</h3>
-        <p>O item certo em estoque no momento da venda.</p>
-      </div>
-    </div>
-    <p class="note reveal">* Médias históricas de clientes BLUELT. Resultados variam conforme segmento e maturidade da operação.</p>
-  </div>
-</section>
-
-<section class="beneficios" id="beneficios">
-  <div class="container">
-    <div class="eyebrow reveal" style="background:rgba(23,195,219,.12);color:var(--cyan);border-color:rgba(23,195,219,.3)">Benefícios</div>
-    <h2 class="section-title reveal d1">Menos aposta. Mais decisão.</h2>
-    <p class="section-sub reveal d2">O ODP transforma a rotina de compras em um processo guiado por dados, prioridades e recomendações claras.</p>
-    <div class="ben-grid">
-      <div class="ben-card reveal d1"><div class="num">01</div><h3>Redução do capital parado</h3><p>Compre apenas o necessário e libere caixa imobilizado em estoque.</p></div>
-      <div class="ben-card reveal d2"><div class="num">02</div><h3>Mais disponibilidade</h3><p>O produto certo, na filial certa, na hora certa.</p></div>
-      <div class="ben-card reveal d3"><div class="num">03</div><h3>Compras inteligentes</h3><p>Recomendações baseadas em demanda real, não em intuição.</p></div>
-      <div class="ben-card reveal d1"><div class="num">04</div><h3>Distribuição inteligente</h3><p>Transferências entre filiais antes de qualquer compra nova.</p></div>
-      <div class="ben-card reveal d2"><div class="num">05</div><h3>Menor ruptura</h3><p>Antecipe faltas antes que virem venda perdida.</p></div>
-      <div class="ben-card reveal d3"><div class="num">06</div><h3>Maior giro e faturamento</h3><p>Estoque saudável gira mais — e vende mais.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="diferenciais">
-  <div class="container dif-grid">
-    <div>
-      <div class="eyebrow reveal">Diferenciais</div>
-      <h2 class="section-title reveal d1">O ODP não entrega relatórios. Entrega decisões.</h2>
-      <p class="section-sub reveal d2">Todos os dias, o sistema interpreta os dados e aponta o que merece ação agora.</p>
-      <div class="dif-list">
-        <div class="dif-item reveal d1"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Histórico</div>
-        <div class="dif-item reveal d1"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Sazonalidade</div>
-        <div class="dif-item reveal d2"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Lead time</div>
-        <div class="dif-item reveal d2"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Estoque</div>
-        <div class="dif-item reveal d3"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Demanda</div>
-        <div class="dif-item reveal d3"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Filiais</div>
-        <div class="dif-item reveal d4"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Consumo</div>
-        <div class="dif-item reveal d4"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Reposição</div>
-      </div>
-    </div>
-    <div class="dif-visual reveal d2">
-      <h3>Recomendações de hoje</h3>
-      <p>Todos os dias o ODP entrega uma lista priorizada de ações — pronta para o comprador aprovar.</p>
-      <div class="rec">
-        <div class="rec-item"><b>Filtro de ar 26D · Matriz</b><span class="pill pill-green">COMPRAR 60</span></div>
-        <div class="rec-item"><b>Reparo cilindro · Filial 03</b><span class="pill pill-cyan">TRANSFERIR 12</span></div>
-        <div class="rec-item"><b>Correia XPA · Filial 01</b><span class="pill pill-yellow">PRIORIZAR</span></div>
-        <div class="rec-item"><b>Tampa c/ respiro · Rede</b><span class="pill pill-red">NÃO COMPRAR</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="segmentos" id="segmentos">
-  <div class="container">
-    <div class="eyebrow reveal">Segmentos</div>
-    <h2 class="section-title reveal d1">Feito para quem vive de estoque.</h2>
-    <div class="seg-grid">
-      <div class="seg-card reveal d1"><div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Concessionárias agrícolas</h3></div>
-      <div class="seg-card reveal d2"><div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8zM5.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM18.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></div><h3>Distribuidores</h3></div>
-      <div class="seg-card reveal d3"><div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 20h20M4 20V9l8-6 8 6v11M12 20v-5"/></svg></div><h3>Materiais de construção</h3></div>
-      <div class="seg-card reveal d4"><div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div><h3>Autopeças</h3></div>
-      <div class="seg-card reveal d5"><div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16zM3.3 7l8.7 5 8.7-5M12 22V12"/></svg></div><h3>Atacadistas</h3></div>
-      <div class="seg-card reveal d5"><div class="ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg></div><h3>Redes varejistas</h3></div>
-    </div>
-  </div>
-</section>
-
-<section class="depoimentos" id="depoimentos">
-  <div class="container">
-    <div class="eyebrow reveal">Clientes</div>
-    <h2 class="section-title reveal d1">Quem usa, não volta a comprar no escuro.</h2>
-    <div class="clients-strip reveal d2">
-      <img src="/assets/clientes/agromaster.jpg" alt="Agromaster" loading="lazy">
-      <img src="/assets/clientes/elis.png" alt="Elis" loading="lazy">
-      <img src="/assets/clientes/faz-cavalo-branco.jpg" alt="Fazenda Cavalo Branco" loading="lazy">
-      <img src="/assets/clientes/jato-brazzil.jpg" alt="Jato Brazzil" loading="lazy">
-      <img src="/assets/clientes/leao-gondolas.png" alt="Leão Gôndolas" loading="lazy">
-      <img src="/assets/clientes/magp.png" alt="MAGP" loading="lazy">
-      <img src="/assets/clientes/paranatrator.jpg" alt="Paranátrator" loading="lazy">
-      <img src="/assets/clientes/pgcorp.png" alt="PG Corp" loading="lazy">
-      <img src="/assets/clientes/usimec.jpg" alt="Usimec" loading="lazy">
-    </div>
-    <div class="dep-grid">
-      <div class="dep-card reveal d1">
-        <p class="quote">Reduzimos o estoque parado e ainda melhoramos a disponibilidade nas filiais. O comprador ganhou um copiloto.</p>
-      </div>
-      <div class="dep-card reveal d2">
-        <p class="quote">O ODP mostrou excessos que nem sabíamos que existiam. Em semanas, o caixa sentiu a diferença.</p>
-      </div>
-      <div class="dep-card reveal d3">
-        <p class="quote">Antes, cada filial comprava por conta própria. Hoje a rede inteira opera com uma única inteligência.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-final" id="demo">
-  <div class="container">
-    <div class="cta-box reveal">
-      <h2>Quanto dinheiro está parado no seu estoque hoje?</h2>
-      <p>Agende uma demonstração e veja como o ODP pode transformar estoque, compras e distribuição em decisões mais inteligentes.</p>
-      <div class="cta-actions">
-        <a class="btn" href="mailto:comercial@bluelt.com.br?subject=Quero%20analisar%20meu%20estoque%20com%20o%20ODP">Quero analisar meu estoque →</a>
-        <a class="btn btn-wa" href="https://wa.me/5542998191259?text=Ol%C3%A1!%20Quero%20conhecer%20o%20ODP." target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.6 2.5.9 3.8.9 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-1.2 0-2.4-.3-3.5-.8l-.6-.3-4.9.9 1-4.7-.3-.6C6.6 18.1 6 16.6 6 15 6 9.5 10.5 5 16 5s10 4.5 10 10-4.5 10-10 10zm5.5-7.5c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4.9 4 .9.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/></svg>
-          Chamar no WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="/assets/logo-bluelt-horizontal.png" alt="BLUELT">
-        <p>Especialistas em inteligência para compras e planejamento de estoque. Criadores do ODP.</p>
-        <p class="foot-legal">
-          <strong>BLUELT LTDA</strong><br>
-          CNPJ 48.338.865/0001-99<br>
-          Rua Dr. Leopoldo Guimarães da Cunha, 139 – Sala 3 – Oficinas<br>
-          Ponta Grossa/PR
-        </p>
-      </div>
-      <div class="foot-col">
-        <h4>Produto</h4>
-        <a href="#solucao">Como funciona</a>
-        <a href="#beneficios">Benefícios</a>
-        <a href="#segmentos">Segmentos</a>
-        <a href="#demo">Demonstração</a>
-      </div>
-      <div class="foot-col">
-        <h4>Contato</h4>
-        <a href="mailto:comercial@bluelt.com.br">comercial@bluelt.com.br</a>
-        <a href="https://wa.me/5542998191259" target="_blank" rel="noopener">42 99819-1259</a>
-        <a href="#">Ponta Grossa · PR</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 BLUELT LTDA. Todos os direitos reservados.</span>
-      <span><a href="/politica-de-privacidade">Política de Privacidade</a> · <a href="/privacidade-whatsapp">Privacidade — WhatsApp</a> · bluelt.com.br</span>
-    </div>
-  </div>
-</footer>
-
-<a class="wa-float" href="https://wa.me/5542998191259?text=Ol%C3%A1!%20Quero%20conhecer%20o%20ODP." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.6 2.5.9 3.8.9 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-1.2 0-2.4-.3-3.5-.8l-.6-.3-4.9.9 1-4.7-.3-.6C6.6 18.1 6 16.6 6 15 6 9.5 10.5 5 16 5s10 4.5 10 10-4.5 10-10 10zm5.5-7.5c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4.9 4 .9.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/></svg>
-</a>
-
-<script>
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
-
-const burger=document.getElementById('hamburger'),links=document.getElementById('navLinks');
-burger.addEventListener('click',()=>{burger.classList.toggle('open');links.classList.toggle('open')});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');links.classList.remove('open')}));
-
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const el=e.target,target=+el.dataset.target,dur=1400,t0=performance.now();
-  const tick=t=>{const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
-    el.textContent=Math.round(target*ease);
-    if(p<1)requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);cio.unobserve(el);
-}),{threshold:.6});
-document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
-</script>
-</body>
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <style>
+        .film-track[data-moving="true"]::after { display: none }
+        .film-track[data-moving="true"] .film-stage { position: relative; top: auto }
+        .film-indicator, .menu-toggle { display: none }
+      </style>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
